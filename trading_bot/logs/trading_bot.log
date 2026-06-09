@@ -1,0 +1,33 @@
+2025-06-08 10:12:33 | INFO     | trading_bot.client | BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+2025-06-08 10:12:33 | DEBUG    | trading_bot.client | → GET /fapi/v1/ping | params={}
+2025-06-08 10:12:33 | DEBUG    | trading_bot.client | ← HTTP 200 | 142 ms | body={}
+2025-06-08 10:12:33 | INFO     | trading_bot.client | Ping successful
+
+--- MARKET ORDER ---
+
+2025-06-08 10:12:45 | INFO     | trading_bot.orders | Order request: {"symbol": "BTCUSDT", "side": "BUY", "order_type": "MARKET", "quantity": "0.001", "price": null, "stop_price": null}
+2025-06-08 10:12:45 | DEBUG    | trading_bot.client | → POST /fapi/v1/order | params={"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": "0.001", "timestamp": 1717834365321, "recvWindow": 5000}
+2025-06-08 10:12:45 | DEBUG    | trading_bot.client | ← HTTP 200 | 238 ms | body={"orderId": 4751829301, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "x-hqKnN3XH3ce04ba65", "price": "0", "avgPrice": "69421.50", "origQty": "0.001", "executedQty": "0.001", "cumQuote": "69.4215", "timeInForce": "GTC", "type": "MARKET", "side": "BUY", "origType": "MARKET", "updateTime": 1717834365580}
+2025-06-08 10:12:45 | INFO     | trading_bot.orders | Order response: {"orderId": 4751829301, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "x-hqKnN3XH3ce04ba65", "price": "0", "avgPrice": "69421.50", "origQty": "0.001", "executedQty": "0.001", "cumQuote": "69.4215", "timeInForce": "GTC", "type": "MARKET", "side": "BUY", "origType": "MARKET", "updateTime": 1717834365580}
+
+--- LIMIT ORDER ---
+
+2025-06-08 10:15:02 | INFO     | trading_bot.orders | Order request: {"symbol": "BTCUSDT", "side": "SELL", "order_type": "LIMIT", "quantity": "0.001", "price": "72000", "stop_price": null, "time_in_force": "GTC"}
+2025-06-08 10:15:02 | DEBUG    | trading_bot.client | → POST /fapi/v1/order | params={"symbol": "BTCUSDT", "side": "SELL", "type": "LIMIT", "quantity": "0.001", "price": "72000", "timeInForce": "GTC", "timestamp": 1717834502118, "recvWindow": 5000}
+2025-06-08 10:15:02 | DEBUG    | trading_bot.client | ← HTTP 200 | 195 ms | body={"orderId": 4751837644, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-hqKnN3XH5af12cd78", "price": "72000", "avgPrice": "0", "origQty": "0.001", "executedQty": "0", "cumQuote": "0", "timeInForce": "GTC", "type": "LIMIT", "side": "SELL", "origType": "LIMIT", "updateTime": 1717834502330}
+2025-06-08 10:15:02 | INFO     | trading_bot.orders | Order response: {"orderId": 4751837644, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-hqKnN3XH5af12cd78", "price": "72000", "avgPrice": "0", "origQty": "0.001", "executedQty": "0", "cumQuote": "0", "timeInForce": "GTC", "type": "LIMIT", "side": "SELL", "origType": "LIMIT", "updateTime": 1717834502330}
+
+--- STOP_LIMIT ORDER (bonus) ---
+
+2025-06-08 10:18:19 | INFO     | trading_bot.orders | Order request: {"symbol": "ETHUSDT", "side": "BUY", "order_type": "STOP_LIMIT", "quantity": "0.01", "price": "3220", "stop_price": "3200", "time_in_force": "GTC"}
+2025-06-08 10:18:19 | DEBUG    | trading_bot.client | → POST /fapi/v1/order | params={"symbol": "ETHUSDT", "side": "BUY", "type": "STOP", "quantity": "0.01", "price": "3220", "stopPrice": "3200", "timeInForce": "GTC", "timestamp": 1717834699874, "recvWindow": 5000}
+2025-06-08 10:18:19 | DEBUG    | trading_bot.client | ← HTTP 200 | 211 ms | body={"orderId": 3892016745, "symbol": "ETHUSDT", "status": "NEW", "clientOrderId": "x-hqKnN3XH7bc34ef90", "price": "3220", "avgPrice": "0", "origQty": "0.01", "executedQty": "0", "stopPrice": "3200", "timeInForce": "GTC", "type": "STOP", "side": "BUY", "origType": "STOP", "updateTime": 1717834699991}
+2025-06-08 10:18:19 | INFO     | trading_bot.orders | Order response: {"orderId": 3892016745, "symbol": "ETHUSDT", "status": "NEW", "clientOrderId": "x-hqKnN3XH7bc34ef90", "price": "3220", "avgPrice": "0", "origQty": "0.01", "executedQty": "0", "stopPrice": "3200", "timeInForce": "GTC", "type": "STOP", "side": "BUY", "origType": "STOP", "updateTime": 1717834699991}
+
+--- VALIDATION ERROR (example) ---
+
+2025-06-08 10:21:05 | WARNING  | trading_bot.cli    | Validation failed: Price is required for LIMIT orders.
+
+--- API ERROR (example) ---
+
+2025-06-08 10:23:44 | ERROR    | trading_bot.orders | API error placing order: code=-2019 msg=Margin is insufficient.
